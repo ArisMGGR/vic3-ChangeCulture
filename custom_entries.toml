@@ -1,0 +1,41 @@
+# Custom cultures and religions for the "Create" menu of Change Nation Focus.
+#
+# Easiest way to edit this file:   python tools/wizard.py
+# After editing it by hand, run:   python tools/generate.py
+# Each entry becomes a real culture / religion in the game. It stays hidden
+# until a country creates it from Change Nation Focus > Create.
+#
+# Fields
+#   name    (required)  Name shown in game.
+#   base    (required)  An existing culture / religion key to copy from
+#                       (e.g. romanian, north_german, orthodox, sunni).
+#                       Cultures copy heritage, language, traditions, names and looks.
+#                       Religions copy their family (Christian, Islamic, ...) and icon.
+#   color   (optional)  [R, G, B] from 0 to 255. Picked automatically if left out.
+#   plural  (optional)  Cultures only: plural demonym, e.g. "Danubians". Defaults to name.
+#   id      (optional)  Internal key. Defaults to one made from the name.
+#                       Once you use an entry in a save, don't rename it unless you set
+#                       `id` to the old key, or that save will lose the culture / religion.
+
+
+[[culture]]
+name = "Danubian"
+base = "romanian"
+plural = "Danubians"
+color = [120, 60, 180]
+
+[[culture]]
+name = "Hellene"
+base = "greek"
+plural = "Hellenes"
+color = [84, 141, 205]
+
+[[religion]]
+name = "Reformed Orthodox"
+base = "orthodox"
+color = [90, 40, 120]
+
+[[religion]]
+name = "Hellenic Orthodox"
+base = "orthodox"
+color = [84, 141, 205]

@@ -1,0 +1,17 @@
+﻿change_nation_focus_decision = {
+	is_shown = {
+		is_player = yes
+	}
+
+	possible = {
+		NOT = { has_modifier = modifier_cnf_recently_modified_national_identity }
+	}
+
+	when_taken = {
+		trigger_event = { id = change_nation_focus.1 popup = yes }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

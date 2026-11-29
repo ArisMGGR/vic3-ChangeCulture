@@ -1,0 +1,79 @@
+﻿cnf_cu_danubian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cnf_cu_danubian_standard_of_living_add = 1
+}
+
+cnf_cu_danubian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cnf_cu_danubian_standard_of_living_add = 1
+}
+
+cnf_cu_danubian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cnf_cu_danubian_cultural_acceptance_add = 1
+}
+
+cnf_cu_danubian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cnf_cu_danubian_cultural_acceptance_add = 1
+}
+
+cnf_cu_danubian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cnf_cu_danubian_add = 1
+}
+
+cnf_cu_danubian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cnf_cu_danubian_add = 1
+}
+
+cnf_cu_hellene_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cnf_cu_hellene_standard_of_living_add = 1
+}
+
+cnf_cu_hellene_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cnf_cu_hellene_standard_of_living_add = 1
+}
+
+cnf_cu_hellene_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cnf_cu_hellene_cultural_acceptance_add = 1
+}
+
+cnf_cu_hellene_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cnf_cu_hellene_cultural_acceptance_add = 1
+}
+
+cnf_cu_hellene_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cnf_cu_hellene_add = 1
+}
+
+cnf_cu_hellene_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cnf_cu_hellene_add = 1
+}
+
+cnf_rel_reformed_orthodox_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cnf_rel_reformed_orthodox_standard_of_living_add = 1
+}
+
+cnf_rel_reformed_orthodox_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cnf_rel_reformed_orthodox_standard_of_living_add = 1
+}
+
+cnf_rel_hellenic_orthodox_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cnf_rel_hellenic_orthodox_standard_of_living_add = 1
+}
+
+cnf_rel_hellenic_orthodox_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cnf_rel_hellenic_orthodox_standard_of_living_add = 1
+}

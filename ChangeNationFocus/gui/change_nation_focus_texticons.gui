@@ -1,0 +1,190 @@
+﻿texticon = {
+	icon = cnf_rel_catholic
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/catholic.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_protestant
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/protestant.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_orthodox
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/orthodox.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_oriental_orthodox
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/coptic.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_sunni
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/sunni.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_shiite
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/shiite.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_ibadi
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/ibadi.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_jewish
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/jewish.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_mahayana
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/mahayana.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_gelugpa
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/gelugpa.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_theravada
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/theravada.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_hindu
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/hindu.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_sikh
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/sikh.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_confucian
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/confucianism.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_shinto
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/shinto.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_animist
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/animist.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_atheist
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/atheist.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_cnf_rel_reformed_orthodox
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/orthodox.dds"
+	}
+}
+
+texticon = {
+	icon = cnf_rel_cnf_rel_hellenic_orthodox
+	iconsize = {
+		size = { 25 25 }
+		offset = { 0 7 }
+		fontsize = 18
+		texture = "gfx/interface/icons/religion_icons/orthodox.dds"
+	}
+}
+

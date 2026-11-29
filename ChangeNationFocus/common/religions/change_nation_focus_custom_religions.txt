@@ -1,0 +1,11 @@
+﻿cnf_rel_reformed_orthodox = {
+	icon = "gfx/interface/icons/religion_icons/orthodox.dds"
+	heritage = heritage_christian
+	color = rgb{ 90 40 120 }
+}
+
+cnf_rel_hellenic_orthodox = {
+	icon = "gfx/interface/icons/religion_icons/orthodox.dds"
+	heritage = heritage_christian
+	color = rgb{ 84 141 205 }
+}

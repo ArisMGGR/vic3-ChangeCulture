@@ -1,15 +1,34 @@
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
 
 # Internal code-check reports (keep tests/test_tools.py)
 tests/*.md
 
-# Windows
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Logs, temp and backup files
+*.log
+*.tmp
+*.bak
+*~
+
+# Packaged mod releases (upload these as GitHub release assets instead)
+*.zip
+
+# OS
 Thumbs.db
 desktop.ini
+.DS_Store
 
 # Editors
 .vscode/

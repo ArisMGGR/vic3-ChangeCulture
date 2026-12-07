@@ -10,8 +10,11 @@ tests/*.md
 # Secrets / local config
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 
 # Claude Code local settings
 .claude/settings.local.json
@@ -24,6 +27,8 @@ tests/*.md
 
 # Packaged mod releases (upload these as GitHub release assets instead)
 *.zip
+*.7z
+*.rar
 
 # OS
 Thumbs.db

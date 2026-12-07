@@ -39,7 +39,7 @@ HEADER = """\
 #                       `id` to the old key, or that save will lose the culture / religion.
 """
 
-KINDS = {"culture": ("cnf_cu_", "culture"), "religion": ("cnf_rel_", "religion")}
+KINDS = {"culture": "cnf_cu_", "religion": "cnf_rel_"}
 
 
 # --------------------------------------------------------------------------- input helpers
@@ -80,7 +80,7 @@ def ask_choice(prompt, options):
         print(f"  {i}) {label}")
     while True:
         v = ask(prompt)
-        if v.isdigit() and 1 <= int(v) <= len(options):
+        if v.isdecimal() and 1 <= int(v) <= len(options):
             return options[int(v) - 1][0]
         print(f"  Enter a number from 1 to {len(options)}.")
 
@@ -141,7 +141,7 @@ def parse_color(text):
         h = m.group(1)
         return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
     parts = re.split(r"[\s,]+", text.strip("[]() "))
-    if len(parts) == 3 and all(p.isdigit() and 0 <= int(p) <= 255 for p in parts):
+    if len(parts) == 3 and all(p.isdecimal() and 0 <= int(p) <= 255 for p in parts):
         return [int(p) for p in parts]
     return None
 
@@ -162,7 +162,7 @@ def ask_color(default=None):
 def load(path: Path):
     if not path.exists():
         return {"culture": [], "religion": []}
-    cfg = tomllib.loads(path.read_text(encoding="utf-8"))
+    cfg = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     # Refuse files the wizard can't round-trip, so saving never silently drops anything.
     unknown = sorted(set(cfg) - set(KINDS))
     if unknown:
@@ -179,13 +179,29 @@ def load(path: Path):
                 sys.exit(f"{path.name}: [[{kind}]] '{e['name']}' has unknown field(s) {extra}; "
                          f"allowed: {', '.join(sorted(gen.FIELDS))}. Fix them by hand first.")
             for field in ("id", "plural"):
-                if field in e and not isinstance(e[field], str):
-                    sys.exit(f"{path.name}: [[{kind}]] '{e['name']}': '{field}' must be text.")
+                if field in e and not (isinstance(e[field], str) and e[field].strip()):
+                    sys.exit(f"{path.name}: [[{kind}]] '{e['name']}': '{field}' must be non-empty text.")
+            for field in ("name", "plural"):
+                if field in e and gen.LOC_MARKUP.search(e[field]):
+                    sys.exit(f"{path.name}: [[{kind}]] '{e['name']}': '{field}' can't contain any of "
+                             f"[ ] # $ \\ (they are formatting codes in game text). Fix it by hand first.")
+            if kind == "religion" and "plural" in e:
+                sys.exit(f"{path.name}: [[religion]] '{e['name']}': 'plural' is for cultures only; "
+                         f"remove it by hand first.")
             c = e.get("color")
             if c is not None and not (isinstance(c, list) and len(c) == 3
                                       and all(type(v) is int and 0 <= v <= 255 for v in c)):
                 sys.exit(f"{path.name}: [[{kind}]] '{e['name']}': color must be [R, G, B] with 0-255 values.")
     return out
+
+
+def has_own_comments(path: Path):
+    """True if the file has # comment lines that are not part of the standard HEADER."""
+    if not path.exists():
+        return False
+    header = {line.strip() for line in HEADER.splitlines()}
+    return any(line.strip().startswith("#") and line.strip() not in header
+               for line in path.read_text(encoding="utf-8-sig").splitlines())
 
 
 def toml_str(s):
@@ -211,7 +227,7 @@ def save(path: Path, cfg):
 
 
 def key_of(kind, e):
-    return KINDS[kind][0] + gen.slug(e.get("id") or e["name"])
+    return KINDS[kind] + gen.slug(e.get("id") or e["name"])
 
 
 def describe(kind, e, data):
@@ -289,6 +305,9 @@ def main():
     print("Loading game data...")
     data = GameData(args.game)
     cfg = load(gen.CONFIG)
+    if has_own_comments(gen.CONFIG):
+        print(f"Note: saving rewrites {gen.CONFIG.name} with the standard header; "
+              f"your own # comments in it will not be kept.")
     changed = False
 
     while True:

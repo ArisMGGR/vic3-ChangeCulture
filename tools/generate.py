@@ -134,7 +134,7 @@ def load_config(path: Path, culture_blocks: dict, religion_blocks: dict):
     """Read custom_entries.toml and return (cultures, religions) lists of dicts."""
     if not path.exists():
         return [], []
-    cfg = tomllib.loads(path.read_text(encoding="utf-8"))
+    cfg = tomllib.loads(path.read_text(encoding="utf-8-sig"))
     unknown = sorted(set(cfg) - {"culture", "religion"})
     if unknown:
         raise SystemExit(f"{path.name}: unknown section(s) {unknown}; use [[culture]] or [[religion]]")
@@ -171,7 +171,7 @@ def load_config(path: Path, culture_blocks: dict, religion_blocks: dict):
             if key in used or key in blocks:
                 raise SystemExit(f"[{kind}] '{name}': id '{key}' is already used")
             used.add(key)
-            color = e.get("color") or auto_color(color_i)
+            color = e["color"] if "color" in e else auto_color(color_i)
             color_i += 1
             if (not isinstance(color, list) or len(color) != 3
                     or not all(type(c) is int and 0 <= c <= 255 for c in color)):
@@ -189,8 +189,10 @@ def custom_definition(entry, base_block: str, drop_fields):
     for f in drop_fields:
         block = strip_field(block, f)
     r, g, b = entry["color"]
-    block = re.sub(r"(?m)^(\s*)color\s*=\s*(?:rgb|hsv|hsv360)?\s*\{[^}]*\}",
-                   rf"\1color = rgb{{ {r} {g} {b} }}", block, count=1)
+    block, n = re.subn(r"(?m)^(\s*)color\s*=\s*(?:rgb|hsv|hsv360)?\s*\{[^}]*\}",
+                       rf"\1color = rgb{{ {r} {g} {b} }}", block, count=1)
+    if not n:  # base has no colour line: add one after the opening brace
+        block = block.replace("{", f"{{\n\tcolor = rgb{{ {r} {g} {b} }}", 1)
     return block.rstrip() + "\n"
 
 
@@ -329,7 +331,7 @@ def build(game: Path, custom_cu, custom_rel):
     # Religions: keep members of the same religious heritage (Christian, Islamic, ...) together,
     # groups in the order they first appear in the game files, members in game file order.
     # Custom religions come last and only show once created.
-    rel_data = read_religions(game)
+    rel_data = list({k: (k, icon, h) for k, icon, h in read_religions(game)}.values())  # last definition wins
     group_order = list(dict.fromkeys(h for _, _, h in rel_data))
     rel_data.sort(key=lambda r: group_order.index(r[2]))
     icons = {k: icon for k, icon, _ in rel_data if icon}
@@ -590,7 +592,8 @@ def main():
     if not (args.game / "game").exists():
         raise SystemExit(f"Victoria 3 not found at {args.game}. Use --game \"<path to Victoria 3>\".")
 
-    settings = json.loads((args.game / "launcher" / "launcher-settings.json").read_text(encoding="utf-8"))
+    settings_path = args.game / "launcher" / "launcher-settings.json"
+    settings = json.loads(settings_path.read_text(encoding="utf-8")) if settings_path.exists() else {}
     version = settings.get("rawVersion", "1.15.2")
     major_minor = ".".join(version.split(".")[:2])
 

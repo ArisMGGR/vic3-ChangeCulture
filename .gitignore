@@ -7,7 +7,7 @@ venv/
 # Internal code-check reports (keep tests/test_tools.py)
 tests/*.md
 
-# Secrets / local config
+# Secrets / local config (defensive: the code reads no env vars today)
 .env
 .env.*
 !.env.example

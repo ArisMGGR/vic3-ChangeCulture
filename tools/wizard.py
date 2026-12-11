@@ -148,9 +148,10 @@ def parse_color(text):
 
 def ask_color(default=None):
     d = " ".join(map(str, default)) if default else ""
+    hint = "blank = keep, 'auto' = automatic" if default else "blank = automatic"
     while True:
-        v = ask("Colour as R G B (0-255) or hex like #7838B4, blank = automatic", d, allow_empty=True)
-        if not v:
+        v = ask(f"Colour as R G B (0-255) or hex like #7838B4, {hint}", d, allow_empty=True)
+        if not v or v.lower() == "auto":
             return None
         c = parse_color(v)
         if c:

@@ -40,6 +40,7 @@ HEADER = """\
 """
 
 KINDS = {"culture": "cnf_cu_", "religion": "cnf_rel_"}
+CONTROL_CHARS = re.compile(r"[\x00-\x08\x0a-\x1f\x7f]")  # not allowed in TOML strings
 
 
 # --------------------------------------------------------------------------- input helpers
@@ -206,7 +207,8 @@ def has_own_comments(path: Path):
 
 
 def toml_str(s):
-    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    s = s.replace("\\", "\\\\").replace('"', '\\"')
+    return '"' + CONTROL_CHARS.sub(lambda m: f"\\u{ord(m.group()):04x}", s) + '"'
 
 
 def save(path: Path, cfg):
@@ -248,20 +250,33 @@ def edit_entry(kind, cfg, data, entry=None):
     print(f"\n--- {'Edit' if entry else 'New'} {kind} ---")
     while True:
         name = ask("Name shown in game", old.get("name"))
-        if not re.search(r"[A-Za-z0-9]", name):
+        if not any(c.isalnum() for c in name):
             print("  The name needs at least one letter or number.")
             continue
         if gen.LOC_MARKUP.search(name):
             print("  The name can't contain any of [ ] # $ \\ (they are formatting codes in game text).")
             continue
+        if CONTROL_CHARS.search(name):
+            print("  The name can't contain control characters.")
+            continue
         e = {"name": name}
         if old.get("id"):
             e["id"] = old["id"]
-        elif entry and gen.slug(name) != gen.slug(old["name"]):
+        elif entry and gen.slug(old["name"]) and gen.slug(name) != gen.slug(old["name"]):
             # Keep the internal key stable so existing saves don't lose this entry.
             print(f"  Note: keeping the old internal id '{gen.slug(old['name'])}' so saves that use it keep working.")
             e["id"] = gen.slug(old["name"])
+        kept_id = e.get("id")
+        while not gen.slug(e.get("id") or name):
+            # Names in other scripts (e.g. Cyrillic, Greek) give no a-z / 0-9 key: ask for one.
+            print("  The game needs an internal id made of letters a-z and digits for this name.")
+            e["id"] = gen.slug(ask("Internal id (e.g. siberian)"))
         k = key_of(kind, e)
+        if k in taken and kept_id:
+            # The kept id can't change with the name, so no new name can fix the clash.
+            print(f"  This entry's internal id '{kept_id}' is also used by another entry. "
+                  f"Remove one of them first; this edit is cancelled.")
+            return None
         if k in taken:
             print(f"  '{name}' clashes with another custom entry. Pick a different name.")
             continue
@@ -270,6 +285,9 @@ def edit_entry(kind, cfg, data, entry=None):
     if kind == "culture":
         while True:
             e["plural"] = ask("Plural (e.g. Danubians)", old.get("plural") or name)
+            if CONTROL_CHARS.search(e["plural"]):
+                print("  The plural can't contain control characters.")
+                continue
             if not gen.LOC_MARKUP.search(e["plural"]):
                 break
             print("  The plural can't contain any of [ ] # $ \\ (they are formatting codes in game text).")
